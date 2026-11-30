@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnosis - Smart Medical Kiosk</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navigation - SAME AS ALL PAGES */
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 140px 0 80px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+            font-weight: bold;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        /* Diagnosis Form */
+        .diagnosis-section {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .diagnosis-form {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .vitals-preview {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e2e8f0 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        .vitals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .vital-item {
+            padding: 1.5rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .vital-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .vital-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.3rem;
+        }
+
+        .scan-again-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s;
+        }
+
+        .scan-again-btn:hover {
+            background: #5a67d8;
+            transform: translateY(-1px);
+        }
+
+        .form-group {
+            margin-bottom: 2.5rem;
+        }
+
+        .form-label {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .symptom-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .symptom-checkbox {
+            display: flex;
+            align-items: center;
+            padding: 1.2rem;
+            background: #f8f9fa;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            height: 70px;
+        }
+
+        .symptom-checkbox:hover {
+            background: #e3f2fd;
+            border-color: #667eea;
+        }
+
+        .symptom-checkbox input:checked + .symptom-label {
+            background: #667eea;
+            color: white;
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            margin-left: 0.5rem;
+        }
+
+        .symptom-checkbox input {
+            margin-right: 1rem;
+            transform: scale(1.3);
+            accent-color: #667eea;
+            flex-shrink: 0;
+        }
+
+        .symptom-label {
+            font-weight: 500;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .severity-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .severity-btn {
+            flex: 1;
+            padding: 14px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            font-size: 1rem;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .severity-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .textarea-group {
+            position: relative;
+        }
+
+        .form-textarea {
+            width: 100%;
+            padding: 1.2rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 120px;
+            transition: all 0.3s;
+        }
+
+        .form-textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+        }
+
+        /* Results Section */
+        .results-section {
+            padding: 80px 0;
+            background: white;
+            display: none;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(16,185,129,0.3);
+            margin-bottom: 2rem;
+        }
+
+        .result-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .result-title {
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .result-advice {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        /* Action Buttons - SYMMETRICAL */
+        .action-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(102,126,234,0.4);
+            height: 55px;
+            min-width: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(102,126,234,0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+            padding: 14px 38px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            height: 55px;
+            min-width: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links {
+                gap: 0.5rem;
+            }
+            .nav-links a {
+                font-size: 0.85rem;
+                padding: 0.4rem 0.8rem;
+            }
+            .symptom-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .vitals-grid {
+                grid-template-columns: 1fr;
+            }
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">🏥 MediKiosk</a>
+            <ul class="nav-links">
+                <li><a href="home2.html">Home</a></li>
+                <li><a href="monitoring.html">Monitoring</a></li>
+                <li><a href="history.html">History</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="report.html">Report</a></li>
+                <li><a href="emergency.html">Emergency</a></li>
+                 <li><a href="recommendation.html"> Consultation</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>AI Symptom Diagnosis</h1>
+            <p>Enter vitals + symptoms for accurate preliminary diagnosis with personalized recommendations.</p>
+        </div>
+    </section>
+
+    <!-- Diagnosis Form -->
+    <section class="diagnosis-section" id="form-section">
+        <div class="container">
+            <h2 class="section-title">Complete Diagnosis</h2>
+            <form class="diagnosis-form" id="diagnosisForm">
+                <!-- VITALS PREVIEW / SCAN -->
+                <div class="vitals-preview">
+                    <h3 style="margin-bottom: 1.5rem; color: #333; font-size: 1.3rem;">Recent Vitals (or Scan Again)</h3>
+                    <div class="vitals-grid" id="vitals-grid">
+                        <div class="vital-item">
+                            <div class="vital-value" id="temp-value">36.8°C</div>
+                            <div class="vital-label">Temperature</div>
+                        </div>
+                        <div class="vital-item">
+                            <div class="vital-value" id="bp-value">120/80</div>
+                            <div class="vital-label">Blood Pressure</div>
+                        </div>
+                        <div class="vital-item">
+                            <div class="vital-value" id="hr-value">72 bpm</div>
+                            <div class="vital-label">Heart Rate</div>
+                        </div>
+                        <div class="vital-item">
+                            <div class="vital-value" id="spo2-value">98%</div>
+                            <div class="vital-label">Oxygen Level</div>
+                        </div>
+                    </div>
+                    <button type="button" class="scan-again-btn" onclick="scanVitals()">
+                        🔄 Scan Vitals Again
+                    </button>
+                </div>
+
+                <!-- SYMPTOMS -->
+                <div class="form-group">
+                    <label class="form-label">Current Symptoms (select all):</label>
+                    <div class="symptom-grid">
+                        <label class="symptom-checkbox">
+                            <input type="checkbox" name="symptoms" value="fever">
+                            <span class="symptom-label">Fever/Chills</span>
+                        </label>
+                        <label class="symptom-checkbox">
+                            <input type="checkbox" name="symptoms" value="cough">
+                            <span class="symptom-label">Cough</span>
+                        </label>
+                        <label class="symptom-checkbox">
+                            <input type="checkbox" name="symptoms" value="headache">
+                            <span class="symptom-label">Headache</span>
+                        </label>
+                        <label class="symptom-checkbox">
+                            <input type="checkbox" name="symptoms" value="fatigue">
+                            <span class="symptom-label">Fatigue</span>
+                        </label>
+                        <label class="symptom-checkbox">
+                            <input type="checkbox" name="symptoms" value="breathless">
+                            <span class="symptom-label">Breathlessness</span>
+                        </label>
+                        <label class="symptom-checkbox">
+                            <input type="checkbox" name="symptoms" value="chestpain">
+                            <span class="symptom-label">Chest Pain</span>
+                        </label>
+                        <label class="symptom-checkbox">
+                            <input type="checkbox" name="symptoms" value="nausea">
+                            <span class="symptom-label">Nausea</span>
+                        </label>
+                        <label class="symptom-checkbox">
+                            <input type="checkbox" name="symptoms" value="dizziness">
+                            <span class="symptom-label">Dizziness</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- SEVERITY -->
+                <div class="form-group">
+                    <label class="form-label">Symptom Severity:</label>
+                    <div class="severity-group">
+                        <div class="severity-btn active" data-severity="mild">Mild</div>
+                        <div class="severity-btn" data-severity="moderate">Moderate</div>
+                        <div class="severity-btn" data-severity="severe">Severe</div>
+                    </div>
+                </div>
+
+                <!-- ADDITIONAL INFO -->
+                <div class="form-group">
+                    <label class="form-label">Additional Information:</label>
+                    <textarea class="form-textarea" placeholder="Any medications, allergies, or other details..."></textarea>
+                </div>
+
+                <div style="text-align: center;">
+                    <button type="submit" class="btn-primary">Analyze Diagnosis</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section" id="results-section">
+        <div class="container">
+            <div class="result-card" id="result-card">
+                <span class="result-icon" id="result-icon">🔍</span>
+                <h2 class="result-title" id="result-title">Analyzing...</h2>
+                <p class="result-advice" id="result-advice">Processing vitals + symptoms for accurate diagnosis...</p>
+                <div class="action-buttons">
+                    <button class="btn-primary" onclick="newDiagnosis()">New Analysis</button>
+                    <a href="index.html" class="btn-secondary">← Back Home</a>
+                    <a href="emergency.html" class="btn-secondary">Emergency Help</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    const API = "http://127.0.0.1:5000";
+    window.onload = () => {
+        const reg = localStorage.getItem("reg_no");
+
+        fetch(API + "/recommendation/" + reg)
+        .then(res=>res.json())
+        .then(data=>{
+            document.getElementById("recommendation_text").innerText =
+                data.recommendations.join(", ");
+        });
+    }
+
+        // Simulated recent vitals (from monitoring)
+        let currentVitals = {
+            temp: 36.8,
+            bp: '120/80',
+            hr: 72,
+            spo2: 98
+        };
+
+        // Update vitals display
+        function updateVitalsDisplay() {
+            document.getElementById('temp-value').textContent = currentVitals.temp + '°C';
+            document.getElementById('bp-value').textContent = currentVitals.bp;
+            document.getElementById('hr-value').textContent = currentVitals.hr + ' bpm';
+            document.getElementById('spo2-value').textContent = currentVitals.spo2 + '%';
+        }
+
+        // Scan vitals again (simulation)
+        function scanVitals() {
+            // Simulate new scan
+            currentVitals = {
+                temp: (36 + Math.random() * 1).toFixed(1),
+                bp: '118/78',
+                hr: 68 + Math.floor(Math.random() * 10),
+                spo2: 97 + Math.floor(Math.random() * 2)
+            };
+            updateVitalsDisplay();
+            alert('✅ Vitals scanned successfully!');
+        }
+
+        // Initialize
+        updateVitalsDisplay();
+
+        // Severity buttons
+        document.querySelectorAll('.severity-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.severity-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Form submission
+        document.getElementById('diagnosisForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const checkedSymptoms = Array.from(document.querySelectorAll('input[name="symptoms"]:checked'))
+                                        .map(cb => cb.value);
+            const severity = document.querySelector('.severity-btn.active').dataset.severity;
+            const details = document.querySelector('.form-textarea').value;
+            
+            showDiagnosis(checkedSymptoms, severity, details);
+        });
+
+        function showDiagnosis(symptoms, severity, details) {
+            document.getElementById('form-section').style.display = 'none';
+            document.getElementById('results-section').style.display = 'block';
+            
+            let diagnosis = getDiagnosis(symptoms, severity, currentVitals);
+            
+            document.getElementById('result-icon').textContent = diagnosis.icon;
+            document.getElementById('result-title').textContent = diagnosis.title;
+            document.getElementById('result-advice').innerHTML = diagnosis.advice;
+        }
+
+        function getDiagnosis(symptoms, severity, vitals) {
+            const symptomCount = symptoms.length;
+            const hasChestPain = symptoms.includes('chestpain');
+            const hasBreathless = symptoms.includes('breathless');
+            const tempHigh = vitals.temp > 38;
+            const hrHigh = vitals.hr > 100;
+            const spo2Low = vitals.spo2 < 95;
+            
+            // EMERGENCY CONDITIONS
+            if (hasChestPain || (hasBreathless && (severity === 'severe' || spo2Low))) {
+                return {
+                    icon: '🚨',
+                    title: 'MEDICAL EMERGENCY',
+                    advice: `CRITICAL: Chest pain + ${spo2Low ? 'Low Oxygen' : 'Severe symptoms'} detected.<br><strong>Go to Medical Room NOW or call 108!</strong>`
+                };
+            } 
+            
+            // HIGH RISK
+            else if ((symptomCount >= 4 && severity === 'severe') || 
+                     (tempHigh && hrHigh) || 
+                     (spo2Low && symptomCount >= 2)) {
+                return {
+                    icon: '⚠️',
+                    title: 'URGENT MEDICAL ATTENTION',
+                    advice: `Vitals: Temp ${vitals.temp}°C, HR ${vitals.hr}bpm, SpO2 ${vitals.spo2}%<br>Multiple risk factors detected. Visit Medical Room immediately.`
+                };
+            } 
+            
+            // INFECTION
+            else if ((symptoms.includes('fever') || tempHigh) && 
+                     (symptoms.includes('cough') || symptoms.includes('fatigue'))) {
+                return {
+                    icon: '🤒',
+                    title: 'Suspected Infection',
+                    advice: `Fever (${vitals.temp}°C) + symptoms suggest infection.<br>Rest, hydrate, paracetamol. Medical Room if >2 days or worsens.`
+                };
+            } 
+            
+            // MILD
+            else {
+                return {
+                    icon: '✅',
+                    title: 'Mild Condition',
+                    advice: `Vitals normal: Temp ${vitals.temp}°C, HR ${vitals.hr}bpm, SpO2 ${vitals.spo2}%<br>Rest and monitor. Re-scan if symptoms persist.`
+                };
+            }
+        }
+
+        function newDiagnosis() {
+            document.getElementById('results-section').style.display = 'none';
+            document.getElementById('form-section').style.display = 'block';
+            document.getElementById('diagnosisForm').reset();
+            document.querySelector('.severity-btn[data-severity="mild"]').classList.add('active');
+            document.querySelector('.form-textarea').value = '';
+        }
+    </script>
+</body>
+</html>

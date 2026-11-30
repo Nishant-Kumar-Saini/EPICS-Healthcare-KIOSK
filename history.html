@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical History - Smart Medical Kiosk - VIT Bhopal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 100px;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Tabs Navigation */
+        .history-tabs {
+            display: flex;
+            background: white;
+            border-radius: 15px;
+            padding: 0.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 1rem;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 10px;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .tab-btn:hover {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* History Cards */
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .history-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-left: 5px solid #667eea;
+        }
+
+        .history-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .history-date {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .history-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .history-details {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+
+        .status-normal { background: #d4edda; color: #155724; }
+        .status-warning { background: #fff3cd; color: #856404; }
+        .status-danger { background: #f8d7da; color: #721c24; }
+
+        .view-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        .view-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #666;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .timeline-item {
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-left: 2rem;
+            margin-right: 2rem;
+        }
+
+        .timeline-content.left {
+            margin-left: 0;
+            margin-right: 4rem;
+        }
+
+        .timeline-content.right {
+            margin-right: 0;
+            margin-left: 4rem;
+        }
+
+        .timeline-icon {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 0.5rem;
+            }
+            .nav-links a {
+                font-size: 0.85rem;
+                padding: 0.4rem 0.8rem;
+            }
+            .history-grid {
+                grid-template-columns: 1fr;
+            }
+            .timeline::before {
+                left: 20px;
+            }
+            .timeline-content {
+                margin-left: 60px !important;
+                margin-right: 0 !important;
+            }
+            .timeline-icon {
+                left: 20px;
+                transform: none;
+            }
+        }
+
+        /* Stats */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">🏥 MediKiosk</a>
+            <ul class="nav-links">
+                <li><a href="home2.html">Home</a></li>
+                <li><a href="monitoring.html">Monitoring</a></li>
+                <li><a href="history.html">History</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="report.html">Report</a></li>
+                <li><a href="emergency.html">Emergency</a></li>
+                 <li><a href="recommendation.html"> Consultation</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <!-- Page Header -->
+        <div class="container">
+            <div class="page-header">
+                <h1>📋 Medical History</h1>
+                <p>Complete record of your health journey, medications, allergies and consultations</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="history-tabs">
+                <button class="tab-btn active" onclick="showTab('visits', this)">
+                <button class="tab-btn" onclick="showTab('medications')">Medications</button>
+                <button class="tab-btn" onclick="showTab('allergies')">Allergies</button>
+                <button class="tab-btn" onclick="showTab('consultations')">Consultations</button>
+            </div>
+
+            <!-- Health Visits Tab -->
+            <div id="visits" class="tab-content active">
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-number">12</div>
+                        Total Visits
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">98.5%</div>
+                        Normal Range
+                    </div>
+                </div>
+
+                <div class="history-grid">
+                    <div class="history-card">
+                        <div class="history-date">Jan 28, 2026 • 10:30 AM</div>
+                        <div class="history-title">Routine Health Check</div>
+                        <div class="history-details">Temp: 98.6°F | HR: 72 BPM | SpO2: 98% | BMI: 22.1</div>
+                        <span class="status-badge status-normal">Normal</span>
+                        <br>
+                        <a href="#" class="view-btn">View Report</a>
+                    </div>
+
+                    <div class="history-card">
+                        <div class="history-date">Jan 15, 2026 • 03:15 PM</div>
+                        <div class="history-title">Post-Workout Check</div>
+                        <div class="history-details">Temp: 99.2°F | HR: 88 BPM | SpO2: 97% | BMI: 22.1</div>
+                        <span class="status-badge status-warning">Mild Fever</span>
+                        <br>
+                        <a href="#" class="view-btn">View Report</a>
+                    </div>
+
+                    <div class="history-card">
+                        <div class="history-date">Dec 25, 2025 • 09:45 AM</div>
+                        <div class="history-title">Semester Health Check</div>
+                        <div class="history-details">Temp: 98.4°F | HR: 68 BPM | SpO2: 99% | BMI: 22.0</div>
+                        <span class="status-badge status-normal">Normal</span>
+                        <br>
+                        <a href="#" class="view-btn">View Report</a>
+                    </div>
+
+                    <div class="history-card">
+                        <div class="history-date">Nov 20, 2025 • 11:20 AM</div>
+                        <div class="history-title">Routine Check</div>
+                        <div class="history-details">Temp: 98.7°F | HR: 75 BPM | SpO2: 98% | BMI: 22.1</div>
+                        <span class="status-badge status-normal">Normal</span>
+                        <br>
+                        <a href="#" class="view-btn">View Report</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Medications Tab -->
+            <div id="medications" class="tab-content">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-icon">💊</div>
+                        <div class="timeline-content left">
+                            <h3>Paracetamol 500mg</h3>
+                            <div class="history-date">Jan 15, 2026 - 2 days</div>
+                            <p>For mild headache. Dosage: 1 tablet every 6 hours as needed.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon">💊</div>
+                        <div class="timeline-content right">
+                            <h3>Vitamin D3 1000IU</h3>
+                            <div class="history-date">Ongoing since Dec 2025</div>
+                            <p>Daily supplement for bone health. Dosage: 1 capsule daily after dinner.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Allergies Tab -->
+            <div id="allergies" class="tab-content">
+                <div class="history-grid">
+                    <div class="history-card" style="border-left-color: #ff6b6b;">
+                        <div class="history-title">🥜 Peanut Allergy</div>
+                        <div class="history-details">Severe allergic reaction. Avoid all peanut products including oils.</div>
+                        <span class="status-badge status-danger">High Risk</span>
+                    </div>
+                    <div class="history-card" style="border-left-color: #feca57;">
+                        <div class="history-title">🐱 Dust Mites</div>
+                        <div class="history-details">Moderate allergy. Symptoms: sneezing, itchy eyes during cleaning.</div>
+                        <span class="status-badge status-warning">Moderate</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Consultations Tab -->
+            <div id="consultations" class="tab-content">
+                <div class="history-grid">
+                    <div class="history-card">
+                        <div class="history-date">Jan 16, 2026</div>
+                        <div class="history-title">Dr. Priya Sharma (General Physician)</div>
+                        <div class="history-details">Follow-up for mild fever. Prescribed paracetamol and rest. All vitals normal.</div>
+                        <a href="#" class="view-btn">View Notes</a>
+                    </div>
+                    <div class="history-card">
+                        <div class="history-date">Dec 10, 2025</div>
+                        <div class="history-title">Dr. Amit Kumar (ENT Specialist)</div>
+                        <div class="history-details">Seasonal allergy consultation. Advised antihistamines and nasal spray.</div>
+                        <a href="#" class="view-btn">View Notes</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API = "http://127.0.0.1:5000";
+
+        window.onload = () => {
+
+        const reg = localStorage.getItem("reg_no");
+
+        // protect page
+        if(!reg){
+            window.location.href = "index.html";
+            return;
+        }
+
+        fetch(API + "/history/" + reg)
+        .then(res=>res.json())
+        .then(data=>{
+
+            const grid = document.querySelector("#visits .history-grid");
+
+        // remove demo cards
+            grid.innerHTML = "";
+
+            data.forEach(session => {
+
+                const card = document.createElement("div");
+                card.className = "history-card";
+
+                card.innerHTML = `
+                    <div class="history-date">Session #${session.session_id}</div>
+                    <div class="history-title">Health Scan</div>
+                    <div class="history-details">
+                        Recorded at: ${session.session_date || "Unknown"}
+                    </div>
+                    <span class="status-badge status-normal">Recorded</span>
+                `;
+
+                grid.appendChild(card);
+            });
+
+            if(data.length === 0){
+                grid.innerHTML = "<p>No history available yet.</p>";
+            }
+        })
+        .catch(()=> console.log("Could not load history"));
+    };
+
+        function showTab(tabName, btn) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            // Remove active from all tab buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            btn.classList.add('active');
+        }
+    </script>
+</body>
+</html>
