@@ -84,8 +84,8 @@ EPICS/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/xS-5699/EPICS.git
-```
+git clone [https://github.com/xS-5699/EPICS.git
+](https://github.com/Nishant-Kumar-Saini/EPICS-Healthcare-KIOSK)```
 
 ### 2. Navigate to the Project Directory
 
